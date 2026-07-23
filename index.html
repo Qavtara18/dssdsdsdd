@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center mt-5 position-relative">
+
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNym2qqb9jcrF2wDyi7ZFQqeH9Qh24vNjvrS2Ly7onAP-ny87H-zIPd9E&s=10"
+         style="width:120px; position:absolute; left:100px; top:10px;"
+         class="rounded-circle"
+         alt="Travel Logo">
+
+    <h1 class="display-3">
+        ტრაველ ექსპრესი
+    </h1>
+
+    <p class="lead">
+        აღმოაჩინე საუკეთესო ადგილები და აღივსე ენერგიით
+    </p>
+
+    <a href="{{ url_for('tours') }}" class="btn btn-primary btn-lg">
+        ტურების ნახვა
+    </a>
+
+</div>
+
+<div id="slider" class="carousel slide w-75 mx-auto mt-4" data-bs-ride="carousel">
+
+    <div class="carousel-inner rounded-4">
+
+        <div class="carousel-item active">
+            <img src="https://res.cloudinary.com/jerrick/image/upload/v1736540372/678180d416dc87001c110a97.jpg"
+                 class="d-block w-100 rounded-4"
+                 style="height:350px; object-fit:cover;">
+            <div class="carousel-caption">
+
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="https://hblimg.mmtcdn.com/content/hubble/img/countryimgs/mmt/destination/m_Spain_country_images_1_l_731_1138.jpg"
+                 class="d-block w-100 rounded-4"
+                 style="height:350px; object-fit:cover;">
+            <div class="carousel-caption">
+
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="https://assets.vogue.com/photos/65f04d926294babad5413eb1/2:3/w_2560,h_3840,c_limit/GettyImages-1380534040.jpg"
+                 class="d-block w-100 rounded-4"
+                 style="height:350px; object-fit:cover;">
+            <div class="carousel-caption">
+
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="https://cdn.sanity.io/images/s302emrq/production/9692d86d691becd5e5af53fef18356f5f3be721e-3831x2554.jpg?w=2000&q=95&fm=webp"
+                 class="d-block w-100 rounded-4"
+                 style="height:350px; object-fit:cover;">
+            <div class="carousel-caption">
+
+            </div>
+        </div>
+
+    </div>
+
+    <button class="carousel-control-prev" data-bs-target="#slider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" data-bs-target="#slider" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
+</div>
+
+<section class="container my-5">
+
+    <div class="text-center mb-5">
+        <h2 class="fw-bold display-5"> პოპულარული ტურები</h2>
+        <p class="text-muted fs-5"  >
+            აირჩიე მოგზაურობა იქ სადაც შენ გინდა, აქ ყველაფერია.
+            ჩვენ გთავაზობთ მაღალ ხარისხს, ფასსი კი დაბალს ჩვენი ტურების
+            საშვალებით აღმოაჩენთ საოცარ ადგილებს.
+        </p>
+    </div>
+
+
+</section>
+
+    <div class="row g-4">
+
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card border-0 shadow-lg rounded-4 h-100">
+
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShKmRyH12jjjo7YEoJeeuQzCWK2HmxGwoMm6T4lIxKdrkaj5NTZEotdhdE&s=10"
+                     class="card-img-top"
+                     style="height:260px; object-fit:cover;">
+
+                <div class="card-body text-center">
+                    <h4 class="fw-bold">ბრაზილია</h4>
+
+                    <p class="text-muted">
+                        ამ ქალაქს თვალს ვერ მოწყვეტ , აქ ულამაზესი ხედები იშლება
+                        ასევე იესოს ქანდაკება, რომელსაც უამრავი ადამიანი სტუმრობს დღის განმავლობაში.
+                    </p>
+
+                    <h5 class="text-primary">საწყისი  4000 ₾</h5>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card border-0 shadow-lg rounded-4 h-100">
+
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo__mQRF-BY6daSWGEU00D4CLh0X1VFFSovTi1bIEZqQItEPkQzk_xQJo&s=10"
+                     class="card-img-top"
+                     style="height:260px; object-fit:cover;">
+
+                <div class="card-body text-center">
+                    <h4 class="fw-bold">ინგლისი</h4>
+
+                    <p class="text-muted">
+                        ესტუმრე ლონდონს აღმოაჩინე ბიგ-ბენი და არა
+                        მარტო ის კიდევ უამრავი ღირშესანიშნაობა. აქ ულამაზესი არქიტექტურა აქვთ.
+                    </p>
+
+                    <h5 class="text-primary">საწყისი 2500 ₾</h5>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="col-lg-4 col-md-6 mx-auto">
+            <div class="card border-0 shadow-lg rounded-4 h-100">
+
+                <img src="https://artfulliving.com/wp-content/uploads/2023/12/PARIS_FEAT_Photography-by-Mlenny.png"
+                     class="card-img-top"
+                     style="height:260px; object-fit:cover;">
+
+                <div class="card-body text-center">
+                    <h4 class="fw-bold">საფრანგეთი</h4>
+
+                    <p class="text-muted">
+                        აღმოაჩინე საფრანგეთი აქ ყველაფერია შენი ემოციიებით
+                        აღსავსე დასვენებისთვის, ეს ქალაქი განსაკუთრებულია.
+                    </p>
+
+                    <h5 class="text-primary">საწყისი 2200 ₾</h5>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+  <div class="text-center mb-5">
+        <h2 class="fw-bold display-5">
+            ამინდი პოპულარულ ქვეყნებში
+        </h2>
+
+        <p class="text-muted">
+            მოგზაურობამდე აუცილებლად გადაამოწმე ამინდი
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+
+        <div class="col-lg-2 col-md-4 col-6">
+            <div class="text-center shadow-lg rounded-4 p-4 h-100 text-white"
+                 style="background:rgba(13,110,253,.45);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);">
+                <div style="font-size:55px;">☀️</div>
+                <h5 class="mt-3"> ესპანეთი</h5>
+                <h3>29°C</h3>
+                <small>მზიანი</small>
+            </div>
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+            <div class="text-center shadow-lg rounded-4 p-4 h-100 text-white"
+                 style="background:rgba(13,202,240,.40);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);">
+                <div style="font-size:55px;">⛅</div>
+                <h5 class="mt-3"> საფრანგეთი</h5>
+                <h3>23°C</h3>
+                <small>ღრუბლიანი</small>
+            </div>
+        </div>
+
+
+        <div class="col-lg-2 col-md-4 col-6">
+            <div class="text-center shadow-lg rounded-4 p-4 h-100 text-white"
+                 style="background:rgba(108,117,125,.45);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);">
+                <div style="font-size:55px;">🌧️</div>
+                <h5 class="mt-3"> ინგლისი</h5>
+                <h3>18°C</h3>
+                <small>წვიმიანი</small>
+            </div>
+        </div>
+
+
+        <div class="col-lg-2 col-md-4 col-6">
+            <div class="text-center shadow-lg rounded-4 p-4 h-100 text-white"
+                 style="background:rgba(33,37,41,.50);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);">
+                <div style="font-size:55px;">🌤️</div>
+                <h5 class="mt-3"> გერმანია</h5>
+                <h3>21°C</h3>
+                <small>სასიამოვნო</small>
+            </div>
+        </div>
+
+
+        <div class="col-lg-2 col-md-4 col-6">
+            <div class="text-center shadow-lg rounded-4 p-4 h-100"
+                 style="background:rgba(255,193,7,.45);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);color:#222;">
+                <div style="font-size:55px;">🌦️</div>
+                <h5 class="mt-3"> ბელგია</h5>
+                <h3>20°C</h3>
+                <small>ცვალებადი</small>
+            </div>
+        </div>
+
+
+        <div class="col-lg-2 col-md-4 col-6">
+            <div class="text-center shadow-lg rounded-4 p-4 h-100 text-white"
+                 style="background:rgba(25,135,84,.45);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);">
+                <div style="font-size:55px;">☀️</div>
+                <h5 class="mt-3"> საბერძნეთი</h5>
+                <h3>31°C</h3>
+                <small>ძალიან მზიანი</small>
+            </div>
+        </div>
+   </div>
+
+<section class="container mt-5">
+
+    <h2 class="text-center fw-bold mb-4">
+        📸 მოგზაურობის მომენტები
+    </h2>
+
+    <div class="row g-3">
+
+        {% set places = [
+            (" იტალია","https://images.unsplash.com/photo-1529260830199-42c24126f198"),
+            (" ესპანეთი","https://images.unsplash.com/photo-1539037116277-4db20889f2d4"),
+            (" იაპონია","https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e"),
+            (" საბერძნეთი","https://images.unsplash.com/photo-1603565816030-6b389eeb23cb"),
+            (" დუბაი","https://images.unsplash.com/photo-1512453979798-5ea266f8880c"),
+            (" შვეიცარია","https://images.unsplash.com/photo-1501785888041-af3ef285b470")
+        ] %}
+
+
+        {% for name, image in places %}
+
+        <div class="col-md-4">
+
+            <div class="gallery">
+
+                <img src="{{ image }}">
+
+                <div class="name">
+                    {{ name }}
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
