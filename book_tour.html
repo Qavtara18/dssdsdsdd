@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <img src="{{ tour.image }}"
+                     class="card-img-top"
+                     style="height:300px; object-fit:cover;"
+                     alt="{{ tour.title }}">
+
+                <div class="card-body">
+
+                    <h2 class="text-center mb-3">
+                        {{ tour.title }}
+                    </h2>
+
+                    <h5 class="text-primary text-center">
+                        {{ tour.country }}
+                    </h5>
+
+                    <p class="mt-3">
+                        {{ tour.description }}
+                    </p>
+
+                    <h4 class="text-success text-center">
+                        {{ tour.price }} ₾
+                    </h4>
+
+                    <hr>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+        <label>📅 აირჩიე თარიღი</label>
+
+        <input type="date"
+               name="date"
+               class="form-control"
+               min="{{ today }}"
+               max="{{ max_date }}">
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">
+        ✔ დაჯავშნა
+    </button>
+</form>
+                    
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

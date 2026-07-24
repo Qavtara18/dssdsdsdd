@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-check mb-3">
+    {{ form.show_on_home(class="form-check-input") }}
+    {{ form.show_on_home.label(class="form-check-label") }}
+</div>
+
+<div class="container d-flex justify-content-center">
+
+    <div class="card shadow-lg border-0 p-4 mt-4" style="width: 500px; border-radius: 15px;">
+
+        <h2 class="text-center mb-4 fw-bold text-primary">
+            ➕ ახალი ტურის დამატება
+        </h2>
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                <label class="form-label">სათაური</label>
+                {{ form.title(class="form-control form-control-lg") }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">ფოტოს ლინკი</label>
+                {{ form.image(class="form-control form-control-lg") }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">ქვეყანა</label>
+                {{ form.country(class="form-control form-control-lg") }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">ფასი</label>
+                {{ form.price(class="form-control form-control-lg") }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">📝 Description</label>
+                {{ form.description(class="form-control form-control-lg", rows="4") }}
+            </div>
+
+            <div class="form-check mb-3">
+                {{ form.summer_offer(class="form-check-input") }}
+                {{ form.summer_offer.label(class="form-check-label") }}
+            </div>
+
+            <button type="submit" class="btn btn-success btn-lg w-100">
+                ➕ ტურის დამატება
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center mb-5">
+
+    <h1 class="fw-bold">
+         ჩვენი ტურები
+    </h1>
+
+    <p class="text-muted">
+        აირჩიე სასურველი მოგზაურობა და დაჯავშნე დღესვე.
+    </p>
+
+<div class="d-flex justify-content-end align-items-center mb-4">
+
+    <span class="me-3 fw-bold text-secondary">
+        <i class="bi bi-funnel-fill"></i> დალაგება:
+    </span>
+
+    <a href="{{ url_for('tours', sort='low') }}"
+       class="btn btn-outline-success rounded-pill me-2">
+        ფასი ზრდადობით
+    </a>
+
+    <a href="{{ url_for('tours', sort='high') }}"
+       class="btn btn-outline-warning rounded-pill">
+        ფასი კლებადობით
+    </a>
+
+</div>
+
+    {% if tours %}
+
+    <div class="row">
+
+        {% for tour in tours %}
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card shadow h-100">
+
+                <img src="{{ tour.image }}"
+                     class="card-img-top"
+                     style="height:250px; object-fit:cover;"
+                     alt="{{ tour.title }}">
+
+                <div class="card-body">
+
+                    <h4 class="card-title">
+                        {{ tour.title }}
+                    </h4>
+
+                    <h6 class="text-primary">
+                        📍 {{ tour.country }}
+                    </h6>
+
+                    <p class="card-text">
+                        {{ tour.description }}
+                    </p>
+
+                    <h4 class="text-success">
+                        {{ tour.price }} ₾
+                    </h4>
+
+                </div>
+
+                <div class="card-footer bg-white border-0">
+
+                    {% if current_user.is_authenticated %}
+
+                    <a href="{{ url_for('book_tour', tour_id=tour.id) }}"
+                       class="btn btn-primary w-100">
+                        📅 ტურის დაჯავშნა
+</a>
+
+                    <a href="{{ url_for('favorite_tour', tour_id=tour.id) }}"
+                       class="btn btn-danger w-100">
+
+                        ❤️ ფავორიტებში დამატება
+
+                    </a>
+
+                    {% else %}
+
+                    <a href="{{ url_for('login') }}"
+                       class="btn btn-outline-primary w-100">
+
+                        🔐 შესვლა დაჯავშნისთვის
+
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-warning text-center">
+
+        <h4>
+            ჯერ არცერთი ტური არ არის დამატებული.
+        </h4>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<section class="mt-5">
+
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-warning">
+             ზაფხულის სპეციალური შეთავაზებები
+        </h2>
+        <p class="text-muted">
+            იმოგზაურე განსაკუთრებულ ფასად მხოლოდ ამ ზაფხულს!
+        </p>
+    </div>
+
+    {% for tour in summer_tours %}
+
+    <div class="card shadow-lg border-0 mb-4">
+
+        <div class="row g-0">
+
+            <div class="col-md-5">
+
+                <img src="{{ tour.image }}"
+                     class="img-fluid h-100"
+                     style="object-fit:cover;">
+
+            </div>
+
+            <div class="col-md-7 p-4">
+
+                <span class="badge bg-danger mb-2">
+                    🔥 ზაფხულის შეთავაზება
+                </span>
+
+                <h3>{{ tour.title }}</h3>
+
+                <p class="text-muted">
+                    {{ tour.description }}
+                </p>
+
+                <h5 class="text-success">
+                    {{ tour.price }} ₾
+                </h5>
+
+                {% if current_user.is_authenticated %}
+
+                <a href="{{ url_for('book_tour', tour_id=tour.id) }}"
+                   class="btn btn-primary me-2">
+                    📅 დაჯავშნა
+                </a>
+
+                <a href="{{ url_for('favorite_tour', tour_id=tour.id) }}"
+                   class="btn btn-outline-danger">
+                    ❤️ ფავორიტებში
+                </a>
+
+                {% else %}
+
+                <a href="{{ url_for('login') }}"
+                   class="btn btn-primary">
+                    🔐 შესვლა
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

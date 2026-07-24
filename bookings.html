@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h1 class="text-center mb-5">
+        📋 ჩემი ჯავშნები
+    </h1>
+
+    {% if bookings %}
+
+    <div class="row justify-content-center">
+
+        {% for booking in bookings %}
+
+        <div class="col-lg-5 col-md-6 col-sm-10 mb-4">
+
+            <div class="card shadow h-100">
+
+                <img src="{{ booking.tour.image }}"
+                     class="card-img-top"
+                     style="height:250px; object-fit:cover;"
+                     alt="{{ booking.tour.title }}">
+
+                <div class="card-body">
+
+                    <h4>
+                        {{ booking.tour.title }}
+                    </h4>
+
+                    <h6 class="text-primary">
+                        {{ booking.tour.country }}
+                    </h6>
+
+                    <p>
+                        {{ booking.tour.description }}
+                    </p>
+
+                    <h5 class="text-success">
+                        {{ booking.tour.price }} ₾
+                    </h5>
+
+                    <hr>
+
+                    <h6 class="text-dark">
+                        📅 მოგზაურობის თარიღი:
+                    </h6>
+
+                    <p class="fw-bold text-primary">
+                        {{ booking.date }}
+                    </p>
+
+                </div>
+
+                <div class="card-footer bg-white">
+
+                    <a href="{{ url_for('delete_booking', booking_id=booking.id) }}"
+                       class="btn btn-danger w-100">
+
+                        ❌ ჯავშნის გაუქმება
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info text-center">
+
+        <h4>📭 ჯერ არცერთი ტური არ გაქვთ დაჯავშნილი.</h4>
+
+        <a href="{{ url_for('tours') }}"
+           class="btn btn-primary mt-3">
+
+            ✈ ტურების ნახვა
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

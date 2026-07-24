@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">
+        ❤️ ჩემი ფავორიტები
+    </h2>
+
+    {% if favorites %}
+
+    <div class="row justify-content-center">
+
+        {% for favorite in favorites %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow h-100">
+
+                <img src="{{ favorite.tour.image }}"
+                     class="card-img-top"
+                     style="height:250px; object-fit:cover;"
+                     alt="{{ favorite.tour.title }}">
+
+                <div class="card-body">
+
+                    <h4>{{ favorite.tour.title }}</h4>
+
+                    <h6 class="text-primary">
+                        {{ favorite.tour.country }}
+                    </h6>
+
+                    <p>
+                        {{ favorite.tour.description }}
+                    </p>
+
+                    <h5 class="text-success">
+                        {{ favorite.tour.price }} ₾
+                    </h5>
+
+                </div>
+
+                <div class="card-footer">
+
+                    <a href="{{ url_for('book_tour', tour_id=favorite.tour.id) }}"
+                       class="btn btn-primary w-100 mb-2">
+                        📅 ტურის დაჯავშნა
+                    </a>
+
+                    <a href="{{ url_for('remove_favorite', favorite_id=favorite.id) }}"
+                       class="btn btn-danger w-100">
+                        ❌ ფავორიტებიდან წაშლა
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info text-center">
+
+        ❤️ ფავორიტებში ჯერ არცერთი ტური არ გაქვთ დამატებული.
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

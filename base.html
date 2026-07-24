@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Express</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           href="{{ url_for('home') }}">
+            ✈ Travel Express
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ url_for('home') }}">
+                        🏠 მთავარი
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ url_for('tours') }}">
+                         ტურები
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ url_for('about') }}">
+                         ჩვენ შესახებ
+                    </a>
+                </li>
+
+                {% if current_user.is_authenticated %}
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ url_for('bookings') }}">
+                         ჩემი ჯავშნები
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ url_for('favorites') }}">
+                         ჩემი ფავორიტები
+                    </a>
+                </li>
+
+                {% if current_user.is_admin %}
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ url_for('admin') }}">
+                         ადმინის სივრცე
+                    </a>
+                </li>
+
+                {% endif %}
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ url_for('logout') }}">
+                         გამოსვლა
+                    </a>
+                </li>
+
+                {% else %}
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ url_for('login') }}">
+                         შესვლა
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ url_for('register') }}">
+                         რეგისტრაცია
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="{{ url_for('admin_register') }}">
+                         ადმინისტრატორის რეგისტრაცია
+    </a>
+</li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+<div class="container mt-3">
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+
+            <div id="toast"
+                 class="alert alert-success shadow-lg text-center fw-bold fade show"
+                 style="border-radius:12px; font-size:18px;">
+
+                🔔 {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+</div>
+
+<main class="container mt-4 flex-grow-1">
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+{% if request.endpoint not in ['login', 'register', 'admin_register'] %}
+
+<footer style="
+    background: linear-gradient(135deg, #0d47a1, #1976d2, #42a5f5);
+    color: white;
+    padding: 20px 0 10px;
+    margin: 0;
+">
+
+    <div class="container text-center">
+
+        <h3 class="fw-bold mb-2">სწრაფი შერჩევა, მეტი დრო ბედნიერი თავგადასავლისთვის.</h3>
+
+        <p style="font-size:16px; color:#e3f2fd;" class="mb-3">
+            შეიგრძენი ნამდვილი მოგზაურობა ჩვენთან ერთად.
+        </p>
+
+        <p style="font-size:18px;" class="mb-2">
+            📍 <strong>თბილისი , საქართველო . </strong>
+        </p>
+
+        <p style="font-size:18px;" class="mb-2">
+            📞 <strong>+995 599 244 560</strong>
+        </p>
+
+        <p style="font-size:18px;" class="mb-3">
+            ✉ <strong>info@travelexpress.com</strong>
+        </p>
+
+        <hr style="border-color:rgba(255,255,255,.25); margin:15px 0;">
+
+        <p style="font-size:13px; color:#e3f2fd; margin:0;">
+            © 2026 მოგზაურობა სამყაროში / ჩვენ ვიცავთ კონფიდენციალურობას / • 🔒 თქვენი ინფორმაცია სრულად დაცულია.
+        </p>
+
+    </div>
+
+
+</footer>
+
+{% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    setTimeout(function () {
+        let toast = document.getElementById("toast");
+        if (toast) {
+            toast.style.display = "none";
+        }
+    }, 3000);
+</script>
+
+
+
+
+</body>
+</html>
